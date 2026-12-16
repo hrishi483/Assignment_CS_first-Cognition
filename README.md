@@ -14,6 +14,26 @@ npm run dev
 
 Open http://localhost:3000 and try `pallets/flask`.
 
+## Docker
+
+A multi-stage `Dockerfile` builds the app and runs it on a slim `node:20-alpine`
+image:
+
+```bash
+docker build -t repo-analyzer .
+docker run -p 3000:3000 repo-analyzer
+```
+
+Env vars are not baked into the image (`.dockerignore` excludes `.env*`).
+Pass them at runtime:
+
+```bash
+docker run -p 3000:3000 \
+  -e GITHUB_TOKEN=xxx \
+  -e GROQ_API_KEY=yyy \
+  repo-analyzer
+```
+
 ## Environment variables
 
 | Variable      | Purpose                                                        |
